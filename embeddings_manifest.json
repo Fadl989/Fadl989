@@ -1,0 +1,894 @@
+[
+  {
+    "chunk_id": "fix-autodiscover-loop-outlook-001",
+    "title": "Fix: Exchange Online Autodiscover loop in Outlook",
+    "slug": "fix-autodiscover-loop-outlook",
+    "text": "Fix: Exchange Online Autodiscover loop in Outlook TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix autodiscover loop outlook . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/troubleshoot/connectivity/outlook autodiscover issues, https://learn.microsoft.com/outlook/troubleshoot/profiles and accounts/unexpected autodiscover behavior, https://learn.microsoft.com/microsoft 365/enterprise/urls and ip address ranges. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook Connection Status / M365 network endpoint checks. Quick workaround",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/connectivity/outlook-autodiscover-issues",
+        "https://learn.microsoft.com/outlook/troubleshoot/profiles-and-accounts/unexpected-autodiscover-behavior",
+        "https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-autodiscover-loop-outlook-2026-02-27",
+      "pods": [
+        "connectivity",
+        "search-and-findings",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "Autodiscover",
+        "Outlook prompt loop",
+        "OWA sign-in",
+        "ActiveSync",
+        "HTTP 451",
+        "M365 endpoints",
+        "network allowlist",
+        "EXO PowerShell",
+        "modern auth",
+        "connection status",
+        "search",
+        "findings",
+        "message trace",
+        "error code",
+        "diagnostics",
+        "incident timeline",
+        "evidence",
+        "RCA",
+        "audit trail",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-autodiscover-loop-outlook-002",
+    "title": "Fix: Exchange Online Autodiscover loop in Outlook",
+    "slug": "fix-autodiscover-loop-outlook",
+    "text": "If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/troubleshoot/connectivity/outlook autodiscover issues (last accessed 2026 02 27) https://learn.microsoft.com/outlook/troubleshoot/profiles and accounts/unexpected autodiscover behavior (last accessed 2026 02 27) https://learn.microsoft.com/microsoft 365/enterprise/urls and ip address ranges (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/troubleshoot/connectivity/outlook autodiscover issues). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/outlook/troubleshoot/profiles and accounts/unexpected autodiscover behavior). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/microsoft 365/enterprise/urls and ip address ranges).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/connectivity/outlook-autodiscover-issues",
+        "https://learn.microsoft.com/outlook/troubleshoot/profiles-and-accounts/unexpected-autodiscover-behavior",
+        "https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-autodiscover-loop-outlook-2026-02-27",
+      "pods": [
+        "connectivity",
+        "search-and-findings",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "Autodiscover",
+        "Outlook prompt loop",
+        "OWA sign-in",
+        "ActiveSync",
+        "HTTP 451",
+        "M365 endpoints",
+        "network allowlist",
+        "EXO PowerShell",
+        "modern auth",
+        "connection status",
+        "search",
+        "findings",
+        "message trace",
+        "error code",
+        "diagnostics",
+        "incident timeline",
+        "evidence",
+        "RCA",
+        "audit trail",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-smtp-auth-535-5-7-139-001",
+    "title": "Fix: SMTP AUTH 535 5.7.139 authentication unsuccessful",
+    "slug": "fix-smtp-auth-535-5-7-139",
+    "text": "Fix: SMTP AUTH 535 5.7.139 authentication unsuccessful TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix smtp auth 535 5 7 139 . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/troubleshoot/email delivery/fix issues with printers scanners and lob applications that send email using off, https://learn.microsoft.com/exchange/clients and mobile in exchange online/authenticated client smtp submission, https://learn.microsoft.com/exchange/clients and mobile in exchange online/deprecation of basic authentication exchange online. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line:",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/email-delivery/fix-issues-with-printers-scanners-and-lob-applications-that-send-email-using-off",
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission",
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-smtp-auth-535-5-7-139-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-smtp-auth-535-5-7-139-002",
+    "title": "Fix: SMTP AUTH 535 5.7.139 authentication unsuccessful",
+    "slug": "fix-smtp-auth-535-5-7-139",
+    "text": "Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook Connection Status / M365 network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/troubleshoot/email delivery/fix issues with printers scanners and lob applications that send email using off (last accessed 2026 02 27) https://learn.microsoft.com/exchange/clients and mobile in exchange online/authenticated client smtp submission (last accessed 2026 02 27) https://learn.microsoft.com/exchange/clients and mobile in exchange online/deprecation of basic authentication exchange online (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/troubleshoot/email delivery/fix issues with printers scanners and lob applications that send email using off). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/exchange/clients and mobile in exchange online/authenticated client smtp submission). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/exchange/clients and mobile in exchange online/deprecation of basic authentication exchange online).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/email-delivery/fix-issues-with-printers-scanners-and-lob-applications-that-send-email-using-off",
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission",
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-smtp-auth-535-5-7-139-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-mailflow-550-5-7-64-tenantattribution-001",
+    "title": "Fix: Mail flow blocked with 550 5.7.64 TenantAttribution",
+    "slug": "fix-mailflow-550-5-7-64-tenantattribution",
+    "text": "Fix: Mail flow blocked with 550 5.7.64 TenantAttribution TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix mailflow 550 5 7 64 tenantattribution . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/troubleshoot/email delivery/ndr/fix error code 550 5 7 64 in exchange online, https://learn.microsoft.com/exchange/mail flow best practices/how to set up a multifunction device or application to send email using microsoft 365 or office 365, https://learn.microsoft.com/defender office 365/anti spam policies configure. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/email-delivery/ndr/fix-error-code-550-5-7-64-in-exchange-online",
+        "https://learn.microsoft.com/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365",
+        "https://learn.microsoft.com/defender-office-365/anti-spam-policies-configure"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-mailflow-550-5-7-64-tenantattribution-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "search-and-findings",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "search",
+        "findings",
+        "error code",
+        "diagnostics",
+        "incident timeline",
+        "evidence",
+        "RCA",
+        "audit trail",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-mailflow-550-5-7-64-tenantattribution-002",
+    "title": "Fix: Mail flow blocked with 550 5.7.64 TenantAttribution",
+    "slug": "fix-mailflow-550-5-7-64-tenantattribution",
+    "text": "admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook Connection Status / M365 network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/troubleshoot/email delivery/ndr/fix error code 550 5 7 64 in exchange online (last accessed 2026 02 27) https://learn.microsoft.com/exchange/mail flow best practices/how to set up a multifunction device or application to send email using microsoft 365 or office 365 (last accessed 2026 02 27) https://learn.microsoft.com/defender office 365/anti spam policies configure (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/troubleshoot/email delivery/ndr/fix error code 550 5 7 64 in exchange online). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/exchange/mail flow best practices/how to set up a multifunction device or application to send email using microsoft 365 or office 365). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/defender office 365/anti spam policies configure).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/email-delivery/ndr/fix-error-code-550-5-7-64-in-exchange-online",
+        "https://learn.microsoft.com/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365",
+        "https://learn.microsoft.com/defender-office-365/anti-spam-policies-configure"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-mailflow-550-5-7-64-tenantattribution-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "search-and-findings",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "search",
+        "findings",
+        "error code",
+        "diagnostics",
+        "incident timeline",
+        "evidence",
+        "RCA",
+        "audit trail",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-hybrid-freebusy-503-001",
+    "title": "Fix: Hybrid free/busy lookup returns 503 or no information",
+    "slug": "fix-hybrid-freebusy-503",
+    "text": "Fix: Hybrid free/busy lookup returns 503 or no information TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix hybrid freebusy 503 . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/troubleshoot/calendars/troubleshoot freebusy issues in exchange hybrid, https://learn.microsoft.com/exchange/hybrid deployment/set up modern hybrid public folders, https://techcommunity.microsoft.com/t5/exchange team blog/bg p/Exchange. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook Connection Status / M365",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/calendars/troubleshoot-freebusy-issues-in-exchange-hybrid",
+        "https://learn.microsoft.com/exchange/hybrid-deployment/set-up-modern-hybrid-public-folders",
+        "https://techcommunity.microsoft.com/t5/exchange-team-blog/bg-p/Exchange"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-hybrid-freebusy-503-2026-02-27",
+      "pods": [
+        "hybrid",
+        "calendar",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "hybrid",
+        "organization relationship",
+        "federation",
+        "free/busy",
+        "EWS",
+        "HCW",
+        "OAuth trust",
+        "on-premises Exchange",
+        "calendar",
+        "availability",
+        "scheduling assistant",
+        "delegate calendar",
+        "cross-tenant calendar",
+        "EWS availability",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-hybrid-freebusy-503-002",
+    "title": "Fix: Hybrid free/busy lookup returns 503 or no information",
+    "slug": "fix-hybrid-freebusy-503",
+    "text": "network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/troubleshoot/calendars/troubleshoot freebusy issues in exchange hybrid (last accessed 2026 02 27) https://learn.microsoft.com/exchange/hybrid deployment/set up modern hybrid public folders (last accessed 2026 02 27) https://techcommunity.microsoft.com/t5/exchange team blog/bg p/Exchange (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/troubleshoot/calendars/troubleshoot freebusy issues in exchange hybrid). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/exchange/hybrid deployment/set up modern hybrid public folders). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://techcommunity.microsoft.com/t5/exchange team blog/bg p/Exchange).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/calendars/troubleshoot-freebusy-issues-in-exchange-hybrid",
+        "https://learn.microsoft.com/exchange/hybrid-deployment/set-up-modern-hybrid-public-folders",
+        "https://techcommunity.microsoft.com/t5/exchange-team-blog/bg-p/Exchange"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-hybrid-freebusy-503-2026-02-27",
+      "pods": [
+        "hybrid",
+        "calendar",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "hybrid",
+        "organization relationship",
+        "federation",
+        "free/busy",
+        "EWS",
+        "HCW",
+        "OAuth trust",
+        "on-premises Exchange",
+        "calendar",
+        "availability",
+        "scheduling assistant",
+        "delegate calendar",
+        "cross-tenant calendar",
+        "EWS availability",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-owa-signin-loop-conditional-access-001",
+    "title": "Fix: OWA sign-in loop after Conditional Access policy change",
+    "slug": "fix-owa-signin-loop-conditional-access",
+    "text": "Fix: OWA sign in loop after Conditional Access policy change TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix owa signin loop conditional access . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/entra/identity/conditional access/troubleshoot conditional access, https://learn.microsoft.com/exchange/troubleshoot/outlook on the web issues/outlook on the web sign in issues, https://learn.microsoft.com/entra/identity/conditional access/concept conditional access policies. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access",
+        "https://learn.microsoft.com/exchange/troubleshoot/outlook-on-the-web-issues/outlook-on-the-web-sign-in-issues",
+        "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-owa-signin-loop-conditional-access-2026-02-27",
+      "pods": [
+        "connectivity",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "Autodiscover",
+        "Outlook prompt loop",
+        "OWA sign-in",
+        "ActiveSync",
+        "HTTP 451",
+        "M365 endpoints",
+        "network allowlist",
+        "EXO PowerShell",
+        "modern auth",
+        "connection status",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-owa-signin-loop-conditional-access-002",
+    "title": "Fix: OWA sign-in loop after Conditional Access policy change",
+    "slug": "fix-owa-signin-loop-conditional-access",
+    "text": "applicable) Outlook Connection Status / M365 network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/entra/identity/conditional access/troubleshoot conditional access (last accessed 2026 02 27) https://learn.microsoft.com/exchange/troubleshoot/outlook on the web issues/outlook on the web sign in issues (last accessed 2026 02 27) https://learn.microsoft.com/entra/identity/conditional access/concept conditional access policies (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/entra/identity/conditional access/troubleshoot conditional access). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/exchange/troubleshoot/outlook on the web issues/outlook on the web sign in issues). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/entra/identity/conditional access/concept conditional access policies).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access",
+        "https://learn.microsoft.com/exchange/troubleshoot/outlook-on-the-web-issues/outlook-on-the-web-sign-in-issues",
+        "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-owa-signin-loop-conditional-access-2026-02-27",
+      "pods": [
+        "connectivity",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "Autodiscover",
+        "Outlook prompt loop",
+        "OWA sign-in",
+        "ActiveSync",
+        "HTTP 451",
+        "M365 endpoints",
+        "network allowlist",
+        "EXO PowerShell",
+        "modern auth",
+        "connection status",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-shared-mailbox-automapping-new-outlook-001",
+    "title": "Fix: Shared mailbox not auto-mapping in new Outlook",
+    "slug": "fix-shared-mailbox-automapping-new-outlook",
+    "text": "Fix: Shared mailbox not auto mapping in new Outlook TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix shared mailbox automapping new outlook . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/recipients in exchange online/manage permissions for recipients, https://learn.microsoft.com/outlook/troubleshoot/profiles and accounts/remove automapping for shared mailbox, https://learn.microsoft.com/microsoft 365/admin/email/create a shared mailbox. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "https://learn.microsoft.com/outlook/troubleshoot/profiles-and-accounts/remove-automapping-for-shared-mailbox",
+        "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-shared-mailbox-automapping-new-outlook-2026-02-27",
+      "pods": [
+        "mailboxes",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "shared mailbox",
+        "automapping",
+        "full access",
+        "send as",
+        "recipient permissions",
+        "Outlook profile",
+        "mailbox delegation",
+        "mailbox access",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-shared-mailbox-automapping-new-outlook-002",
+    "title": "Fix: Shared mailbox not auto-mapping in new Outlook",
+    "slug": "fix-shared-mailbox-automapping-new-outlook",
+    "text": "Connection Status / M365 network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/recipients in exchange online/manage permissions for recipients (last accessed 2026 02 27) https://learn.microsoft.com/outlook/troubleshoot/profiles and accounts/remove automapping for shared mailbox (last accessed 2026 02 27) https://learn.microsoft.com/microsoft 365/admin/email/create a shared mailbox (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/recipients in exchange online/manage permissions for recipients). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/outlook/troubleshoot/profiles and accounts/remove automapping for shared mailbox). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/microsoft 365/admin/email/create a shared mailbox).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "https://learn.microsoft.com/outlook/troubleshoot/profiles-and-accounts/remove-automapping-for-shared-mailbox",
+        "https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-shared-mailbox-automapping-new-outlook-2026-02-27",
+      "pods": [
+        "mailboxes",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "shared mailbox",
+        "automapping",
+        "full access",
+        "send as",
+        "recipient permissions",
+        "Outlook profile",
+        "mailbox delegation",
+        "mailbox access",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-transport-rule-not-triggering-001",
+    "title": "Fix: Transport rule not triggering after message trace shows delivered",
+    "slug": "fix-transport-rule-not-triggering",
+    "text": "Fix: Transport rule not triggering after message trace shows delivered TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix transport rule not triggering . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/security and compliance/mail flow rules/mail flow rules, https://learn.microsoft.com/exchange/troubleshoot/email delivery/transport rule not applied, https://learn.microsoft.com/exchange/monitoring/trace an email message/message trace modern eac. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rules",
+        "https://learn.microsoft.com/exchange/troubleshoot/email-delivery/transport-rule-not-applied",
+        "https://learn.microsoft.com/exchange/monitoring/trace-an-email-message/message-trace-modern-eac"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-transport-rule-not-triggering-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "search-and-findings",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "search",
+        "findings",
+        "error code",
+        "diagnostics",
+        "incident timeline",
+        "evidence",
+        "RCA",
+        "audit trail",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-transport-rule-not-triggering-002",
+    "title": "Fix: Transport rule not triggering after message trace shows delivered",
+    "slug": "fix-transport-rule-not-triggering",
+    "text": "Connection Status / M365 network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/security and compliance/mail flow rules/mail flow rules (last accessed 2026 02 27) https://learn.microsoft.com/exchange/troubleshoot/email delivery/transport rule not applied (last accessed 2026 02 27) https://learn.microsoft.com/exchange/monitoring/trace an email message/message trace modern eac (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/security and compliance/mail flow rules/mail flow rules). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/exchange/troubleshoot/email delivery/transport rule not applied). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/exchange/monitoring/trace an email message/message trace modern eac).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rules",
+        "https://learn.microsoft.com/exchange/troubleshoot/email-delivery/transport-rule-not-applied",
+        "https://learn.microsoft.com/exchange/monitoring/trace-an-email-message/message-trace-modern-eac"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-transport-rule-not-triggering-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "search-and-findings",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "search",
+        "findings",
+        "error code",
+        "diagnostics",
+        "incident timeline",
+        "evidence",
+        "RCA",
+        "audit trail",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-quarantine-false-positives-phish-001",
+    "title": "Fix: Quarantine false positives for phishing policy strict preset",
+    "slug": "fix-quarantine-false-positives-phish",
+    "text": "Fix: Quarantine false positives for phishing policy strict preset TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix quarantine false positives phish . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/defender office 365/anti phishing policies about, https://learn.microsoft.com/defender office 365/preset security policies, https://learn.microsoft.com/defender office 365/quarantine admin manage messages files. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook Connection Status",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/defender-office-365/anti-phishing-policies-about",
+        "https://learn.microsoft.com/defender-office-365/preset-security-policies",
+        "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-quarantine-false-positives-phish-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-quarantine-false-positives-phish-002",
+    "title": "Fix: Quarantine false positives for phishing policy strict preset",
+    "slug": "fix-quarantine-false-positives-phish",
+    "text": "/ M365 network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/defender office 365/anti phishing policies about (last accessed 2026 02 27) https://learn.microsoft.com/defender office 365/preset security policies (last accessed 2026 02 27) https://learn.microsoft.com/defender office 365/quarantine admin manage messages files (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/defender office 365/anti phishing policies about). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/defender office 365/preset security policies). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/defender office 365/quarantine admin manage messages files).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/defender-office-365/anti-phishing-policies-about",
+        "https://learn.microsoft.com/defender-office-365/preset-security-policies",
+        "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-quarantine-false-positives-phish-2026-02-27",
+      "pods": [
+        "mail-flow",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "mail flow",
+        "transport rules",
+        "NDR",
+        "SMTP AUTH",
+        "TenantAttribution",
+        "message trace",
+        "connector",
+        "quarantine",
+        "anti-spam",
+        "anti-phishing",
+        "delivery failure",
+        "safe sender",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-mrs-stalled-target-processor-001",
+    "title": "Fix: MRS move request stalls with StalledDueToTarget_Processor",
+    "slug": "fix-mrs-stalled-target-processor",
+    "text": "Fix: MRS move request stalls with StalledDueToTarget Processor TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix mrs stalled target processor . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/troubleshoot/move or migrate mailboxes/troubleshoot migration issues in exchange online, https://learn.microsoft.com/powershell/module/exchange/get moverequeststatistics, https://practical365.com/mailbox migration troubleshooting/. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where applicable) Outlook Connection Status / M365 network endpoint checks.",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/move-or-migrate-mailboxes/troubleshoot-migration-issues-in-exchange-online",
+        "https://learn.microsoft.com/powershell/module/exchange/get-moverequeststatistics",
+        "https://practical365.com/mailbox-migration-troubleshooting/"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-mrs-stalled-target-processor-2026-02-27",
+      "pods": [
+        "migration",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "MRS",
+        "move request",
+        "StalledDueToTarget_Processor",
+        "migration batch",
+        "Get-MoveRequestStatistics",
+        "throttling",
+        "mailbox move",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-mrs-stalled-target-processor-002",
+    "title": "Fix: MRS move request stalls with StalledDueToTarget_Processor",
+    "slug": "fix-mrs-stalled-target-processor",
+    "text": "Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/troubleshoot/move or migrate mailboxes/troubleshoot migration issues in exchange online (last accessed 2026 02 27) https://learn.microsoft.com/powershell/module/exchange/get moverequeststatistics (last accessed 2026 02 27) https://practical365.com/mailbox migration troubleshooting/ (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/troubleshoot/move or migrate mailboxes/troubleshoot migration issues in exchange online). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/powershell/module/exchange/get moverequeststatistics). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://practical365.com/mailbox migration troubleshooting/).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/troubleshoot/move-or-migrate-mailboxes/troubleshoot-migration-issues-in-exchange-online",
+        "https://learn.microsoft.com/powershell/module/exchange/get-moverequeststatistics",
+        "https://practical365.com/mailbox-migration-troubleshooting/"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-mrs-stalled-target-processor-2026-02-27",
+      "pods": [
+        "migration",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "MRS",
+        "move request",
+        "StalledDueToTarget_Processor",
+        "migration batch",
+        "Get-MoveRequestStatistics",
+        "throttling",
+        "mailbox move",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-activesync-http-451-001",
+    "title": "Fix: Mobile clients fail with HTTP 451 during ActiveSync access",
+    "slug": "fix-activesync-http-451",
+    "text": "Fix: Mobile clients fail with HTTP 451 during ActiveSync access TL;DR This issue is usually caused by a control plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re test with Exchange Online PowerShell and client telemetry. Problem summary Administrators reported recurring failures mapped to fix activesync http 451 . Typical evidence includes user visible prompt loops, delayed delivery, or non delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments. Affected environments & versions Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed. Root cause analysis Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026 02 27: https://learn.microsoft.com/exchange/clients and mobile in exchange online/exchange activesync/exchange activesync, https://learn.microsoft.com/exchange/clients and mobile in exchange online/mobile access policies, https://learn.microsoft.com/microsoft 365/enterprise/urls and ip address ranges. Step by step fix 1. Connect to Exchange Online PowerShell: Connect ExchangeOnline and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy). 2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket. 3. Wait for service propagation (usually 5–30 minutes), then re test with the failing client and one clean test account. 4. Validate in admin portals and command line: Get MessageTrace StartDate (Get Date).AddHours( 1) EndDate (Get Date) Test ActiveSyncConnectivity (where",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync",
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mobile-access-policies",
+        "https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 0,
+      "canonicalArticleID": "fix-activesync-http-451-2026-02-27",
+      "pods": [
+        "connectivity",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "Autodiscover",
+        "Outlook prompt loop",
+        "OWA sign-in",
+        "ActiveSync",
+        "HTTP 451",
+        "M365 endpoints",
+        "network allowlist",
+        "EXO PowerShell",
+        "modern auth",
+        "connection status",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  },
+  {
+    "chunk_id": "fix-activesync-http-451-002",
+    "title": "Fix: Mobile clients fail with HTTP 451 during ActiveSync access",
+    "slug": "fix-activesync-http-451",
+    "text": "applicable) Outlook Connection Status / M365 network endpoint checks. Quick workaround If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break glass pilot group while permanent remediation is verified. Time box the workaround and add an expiry review. Post fix validation Confirm user success from at least two networks, verify no new high severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records. Rollback instructions Reapply the exported pre change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re run the same validation commands and close only when the environment returns to the known good state. Risk & impact Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits. References https://learn.microsoft.com/exchange/clients and mobile in exchange online/exchange activesync/exchange activesync (last accessed 2026 02 27) https://learn.microsoft.com/exchange/clients and mobile in exchange online/mobile access policies (last accessed 2026 02 27) https://learn.microsoft.com/microsoft 365/enterprise/urls and ip address ranges (last accessed 2026 02 27) Facts Official Microsoft troubleshooting pages provide error specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/clients and mobile in exchange online/exchange activesync/exchange activesync). Protocol or policy behavior may differ between clients, so cross check with both admin cmdlets and client telemetry (https://learn.microsoft.com/exchange/clients and mobile in exchange online/mobile access policies). Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://learn.microsoft.com/microsoft 365/enterprise/urls and ip address ranges).",
+    "metadata": {
+      "source_urls": [
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/exchange-activesync/exchange-activesync",
+        "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mobile-access-policies",
+        "https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges"
+      ],
+      "publishDate": "2026-02-27",
+      "chunkIndex": 1,
+      "canonicalArticleID": "fix-activesync-http-451-2026-02-27",
+      "pods": [
+        "connectivity",
+        "workarounds-and-best-practices"
+      ],
+      "pod_keywords": [
+        "Autodiscover",
+        "Outlook prompt loop",
+        "OWA sign-in",
+        "ActiveSync",
+        "HTTP 451",
+        "M365 endpoints",
+        "network allowlist",
+        "EXO PowerShell",
+        "modern auth",
+        "connection status",
+        "workaround",
+        "best practice",
+        "break-glass",
+        "rollback",
+        "change control",
+        "validation checklist",
+        "least privilege",
+        "pilot rollout",
+        "post-fix verification"
+      ]
+    }
+  }
+]

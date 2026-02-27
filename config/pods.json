@@ -1,0 +1,67 @@
+{
+  "pods": [
+    {
+      "id": "mail-flow",
+      "name": "Mail Flow",
+      "description": "Routing, transport, relay, and anti-spam/anti-phish processing issues.",
+      "keywords": ["mail flow", "transport rules", "NDR", "SMTP AUTH", "TenantAttribution", "message trace", "connector", "quarantine", "anti-spam", "anti-phishing", "delivery failure", "safe sender"],
+      "articleSlugs": ["fix-mailflow-550-5-7-64-tenantattribution", "fix-transport-rule-not-triggering", "fix-quarantine-false-positives-phish", "fix-smtp-auth-535-5-7-139"]
+    },
+    {
+      "id": "connectivity",
+      "name": "Connectivity",
+      "description": "Client sign-in, protocol access, endpoint reachability, and service connection paths.",
+      "keywords": ["Autodiscover", "Outlook prompt loop", "OWA sign-in", "ActiveSync", "HTTP 451", "M365 endpoints", "network allowlist", "EXO PowerShell", "modern auth", "connection status"],
+      "articleSlugs": ["fix-autodiscover-loop-outlook", "fix-owa-signin-loop-conditional-access", "fix-activesync-http-451"]
+    },
+    {
+      "id": "mailboxes",
+      "name": "Mailboxes",
+      "description": "Mailbox permissions, shared mailbox behavior, delegation, and recipient configuration.",
+      "keywords": ["shared mailbox", "automapping", "full access", "send as", "recipient permissions", "Outlook profile", "mailbox delegation", "mailbox access"],
+      "articleSlugs": ["fix-shared-mailbox-automapping-new-outlook"]
+    },
+    {
+      "id": "hybrid",
+      "name": "Hybrid",
+      "description": "Exchange hybrid topology, federation, and cross-prem/cloud interoperability.",
+      "keywords": ["hybrid", "organization relationship", "federation", "free/busy", "EWS", "HCW", "OAuth trust", "on-premises Exchange"],
+      "articleSlugs": ["fix-hybrid-freebusy-503"]
+    },
+    {
+      "id": "migration",
+      "name": "Migration",
+      "description": "Mailbox moves, MRS queues, throttling, and migration troubleshooting.",
+      "keywords": ["MRS", "move request", "StalledDueToTarget_Processor", "migration batch", "Get-MoveRequestStatistics", "throttling", "mailbox move"],
+      "articleSlugs": ["fix-mrs-stalled-target-processor"]
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "description": "Free/busy sharing, calendar permissions, and scheduling reliability.",
+      "keywords": ["calendar", "free/busy", "availability", "scheduling assistant", "delegate calendar", "cross-tenant calendar", "EWS availability"],
+      "articleSlugs": ["fix-hybrid-freebusy-503"]
+    },
+    {
+      "id": "copilot-and-ai",
+      "name": "Copilot and AI",
+      "description": "AI-readiness metadata, trusted content, embeddings, and agent-safe retrieval patterns.",
+      "keywords": ["Copilot", "AI retrieval", "embeddings", "vector index", "RAG", "JSON-LD", "trusted sources", "author signature", "content grounding"],
+      "articleSlugs": []
+    },
+    {
+      "id": "search-and-findings",
+      "name": "Search and Findings",
+      "description": "Operational discovery: message trace, logs, error signatures, and diagnostics.",
+      "keywords": ["search", "findings", "message trace", "error code", "diagnostics", "incident timeline", "evidence", "RCA", "audit trail"],
+      "articleSlugs": ["fix-transport-rule-not-triggering", "fix-mailflow-550-5-7-64-tenantattribution", "fix-autodiscover-loop-outlook"]
+    },
+    {
+      "id": "workarounds-and-best-practices",
+      "name": "Workarounds and Best Practices",
+      "description": "Risk-aware temporary mitigations and durable operational guardrails.",
+      "keywords": ["workaround", "best practice", "break-glass", "rollback", "change control", "validation checklist", "least privilege", "pilot rollout", "post-fix verification"],
+      "articleSlugs": ["fix-autodiscover-loop-outlook", "fix-smtp-auth-535-5-7-139", "fix-mailflow-550-5-7-64-tenantattribution", "fix-hybrid-freebusy-503", "fix-owa-signin-loop-conditional-access", "fix-shared-mailbox-automapping-new-outlook", "fix-transport-rule-not-triggering", "fix-quarantine-false-positives-phish", "fix-mrs-stalled-target-processor", "fix-activesync-http-451"]
+    }
+  ]
+}
