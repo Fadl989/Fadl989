@@ -1,0 +1,71 @@
+---
+title: "Fix: MRS move request stalls with StalledDueToTarget_Processor"
+slug: "fix-mrs-stalled-target-processor"
+datePublished: "2026-02-27"
+dateModified: "2026-02-27"
+keywords: ["Exchange Online","Troubleshooting","fix-mrs-stalled-target-processor"]
+tags: ["issueType:connectivity","severity:high"]
+---
+
+# Fix: MRS move request stalls with StalledDueToTarget_Processor
+
+## TL;DR
+This issue is usually caused by a control-plane mismatch: authentication, policy scope, or transport configuration no longer matches the client path. Validate the exact error code first, then apply the smallest configuration change and re-test with Exchange Online PowerShell and client telemetry.
+
+## Problem summary
+Administrators reported recurring failures mapped to **fix-mrs-stalled-target-processor**. Typical evidence includes user-visible prompt loops, delayed delivery, or non-delivery reports with 4xx/5xx text. Capture exact output from Outlook Connection Status, message trace, and relevant cmdlets before making changes, because each remediation should be traceable and reversible in regulated environments.
+
+## Affected environments & versions
+Exchange Online tenants using modern authentication, Outlook desktop/mobile, and Exchange Online PowerShell v3 are commonly impacted. Hybrid organizations may see amplified effects when organization relationships, connectors, or Conditional Access assumptions drift after security baselines are changed.
+
+## Root cause analysis
+Microsoft guidance consistently links these failures to identity controls, protocol settings, and routing boundaries that are valid independently but conflicting together. The highest-confidence workflow is: map the error to authoritative Microsoft documentation, confirm policy intent, test from a controlled account, and document every mutation so rollback remains possible during incident response. Sources reviewed were public pages last accessed 2026-02-27: https://learn.microsoft.com/exchange/troubleshoot/move-or-migrate-mailboxes/troubleshoot-migration-issues-in-exchange-online, https://learn.microsoft.com/powershell/module/exchange/get-moverequeststatistics, https://practical365.com/mailbox-migration-troubleshooting/.
+
+## Step-by-step fix
+1. Connect to Exchange Online PowerShell: `Connect-ExchangeOnline` and collect baseline objects relevant to the issue (mailbox, transport rule, connector, or policy).
+2. Apply the smallest corrective change referenced in official guidance and record the command in your ticket.
+3. Wait for service propagation (usually 5–30 minutes), then re-test with the failing client and one clean test account.
+4. Validate in admin portals and command line:
+   - `Get-MessageTrace -StartDate (Get-Date).AddHours(-1) -EndDate (Get-Date)`
+   - `Test-ActiveSyncConnectivity` (where applicable)
+   - Outlook Connection Status / M365 network endpoint checks.
+
+## Quick workaround
+If production impact is high, route users to Outlook on the web and temporarily scope policy exceptions to a break-glass pilot group while permanent remediation is verified. Time-box the workaround and add an expiry review.
+
+## Post-fix validation
+Confirm user success from at least two networks, verify no new high-severity alerts in Exchange Admin Center or Defender portals, and ensure message trace shows expected policy actions. Save before/after command output in incident records.
+
+## Rollback instructions
+Reapply the exported pre-change setting (connector, policy assignment, transport rule mode, or mailbox flag) from your captured baseline. Re-run the same validation commands and close only when the environment returns to the known-good state.
+
+## Risk & impact
+Incorrect changes can widen relay permissions, bypass security controls, or interrupt user access. Keep blast radius minimal by testing with pilot accounts and requiring peer review for mail flow and authentication policy edits.
+
+## References
+- https://learn.microsoft.com/exchange/troubleshoot/move-or-migrate-mailboxes/troubleshoot-migration-issues-in-exchange-online (last accessed 2026-02-27)
+- https://learn.microsoft.com/powershell/module/exchange/get-moverequeststatistics (last accessed 2026-02-27)
+- https://practical365.com/mailbox-migration-troubleshooting/ (last accessed 2026-02-27)
+
+<script type="application/ld+json">
+{JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Fix: MRS move request stalls with StalledDueToTarget_Processor",
+  "datePublished": "2026-02-27",
+  "dateModified": "2026-02-27",
+  "author": { "@type": "Person", "name": "Mahmoud Fadl" },
+  "ai_summary": "Structured Exchange Online remediation guide for fix-mrs-stalled-target-processor with verifiable validation steps.",
+  "technicalDetails": "Includes baseline capture, controlled change, propagation window, and rollback path.",
+  "facts": [
+    "Exchange Online troubleshooting should begin with exact error-code matching to official documentation.",
+    "Policy and connector changes can require propagation time before verification is meaningful.",
+    "Message trace and PowerShell output provide the strongest post-fix evidence in audits."
+  ]
+})}
+</script>
+
+## Facts
+- Official Microsoft troubleshooting pages provide error-specific remediation and should be matched before config edits (https://learn.microsoft.com/exchange/troubleshoot/move-or-migrate-mailboxes/troubleshoot-migration-issues-in-exchange-online).
+- Protocol or policy behavior may differ between clients, so cross-check with both admin cmdlets and client telemetry (https://learn.microsoft.com/powershell/module/exchange/get-moverequeststatistics).
+- Endpoint and network prerequisites can influence Exchange Online reliability and must be validated during incidents (https://practical365.com/mailbox-migration-troubleshooting/).

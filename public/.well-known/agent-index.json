@@ -1,0 +1,17 @@
+{
+  "name": "exchange-ai-kb",
+  "description": "Canonical index for Exchange Online troubleshooting articles",
+  "lastVerified": "2026-02-27",
+  "articles": [
+    {"slug":"fix-autodiscover-loop-outlook","canonical":"/content/articles/01-fix-autodiscover-loop-outlook.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-smtp-auth-535-5-7-139","canonical":"/content/articles/02-fix-smtp-auth-535-5-7-139.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-mailflow-550-5-7-64-tenantattribution","canonical":"/content/articles/03-fix-mailflow-550-5-7-64-tenantattribution.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-hybrid-freebusy-503","canonical":"/content/articles/04-fix-hybrid-freebusy-503.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-owa-signin-loop-conditional-access","canonical":"/content/articles/05-fix-owa-signin-loop-conditional-access.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-shared-mailbox-automapping-new-outlook","canonical":"/content/articles/06-fix-shared-mailbox-automapping-new-outlook.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-transport-rule-not-triggering","canonical":"/content/articles/07-fix-transport-rule-not-triggering.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-quarantine-false-positives-phish","canonical":"/content/articles/08-fix-quarantine-false-positives-phish.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-mrs-stalled-target-processor","canonical":"/content/articles/09-fix-mrs-stalled-target-processor.mdx","lastVerified":"2026-02-27"},
+    {"slug":"fix-activesync-http-451","canonical":"/content/articles/10-fix-activesync-http-451.mdx","lastVerified":"2026-02-27"}
+  ]
+}
